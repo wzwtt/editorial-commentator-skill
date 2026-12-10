@@ -57,6 +57,13 @@ def main() -> int:
     if not (ROOT / "scripts" / "count_chars.ps1").exists():
         errors.append("scripts/count_chars.ps1 missing")
 
+    for entry in ("AGENTS.md", "CLAUDE.md"):
+        f = ROOT / entry
+        if not f.exists():
+            errors.append(f"{entry} missing")
+        elif "editorial-standards.md" not in f.read_text(encoding="utf-8"):
+            errors.append(f"{entry} does not reference editorial-standards.md")
+
     if errors:
         print("FAILED")
         for e in errors:
